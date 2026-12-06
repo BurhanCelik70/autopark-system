@@ -6,7 +6,7 @@ from datetime import datetime
 
 class Bariyer:
     def __init__(self, ad: str) -> None:
-        self.ad = ad  # "Giriş" / "Çıkış"
+        self.ad = ad
         self._acik = False
         self.gecis_sayisi = 0
 
@@ -15,30 +15,35 @@ class Bariyer:
         return self._acik
 
     def ac(self) -> None:
-        """TODO (Ege): bariyeri aç, gecis_sayisi'ni 1 artır."""
-        raise NotImplementedError
+        """Bariyeri açar ve geçiş sayısını artırır."""
+        self._acik = True
+        self.gecis_sayisi += 1
 
     def kapat(self) -> None:
-        """TODO (Ege)"""
-        raise NotImplementedError
+        """Bariyeri kapatır."""
+        self._acik = False
 
 
 class PlakaKayitlari:
-    """İçerideki araçların giriş zamanını tutar, çıkışta süreyi hesaplar."""
+    """Araçların giriş zamanını tutar ve kalış süresini hesaplar."""
 
     def __init__(self) -> None:
         self._iceridekiler: dict[str, datetime] = {}
 
     def giris_kaydet(self, plaka: str, zaman: datetime) -> None:
-        """TODO (Ege): aynı plaka zaten içerideyse ValueError fırlat."""
-        raise NotImplementedError
+        if plaka in self._iceridekiler:
+            raise ValueError("Bu araç zaten otoparkta.")
+
+        self._iceridekiler[plaka] = zaman
 
     def cikis_kaydet(self, plaka: str, zaman: datetime) -> int:
-        """Kaydı siler ve kalış süresini DAKİKA olarak döndürür.
+        if plaka not in self._iceridekiler:
+            raise KeyError(plaka)
 
-        TODO (Ege): plaka kayıtlı değilse KeyError fırlat.
-        """
-        raise NotImplementedError
+        giris_zamani = self._iceridekiler.pop(plaka)
+        sure = zaman - giris_zamani
+
+        return int(sure.total_seconds() / 60)
 
     def iceride_mi(self, plaka: str) -> bool:
         return plaka in self._iceridekiler
