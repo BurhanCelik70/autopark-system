@@ -1,5 +1,8 @@
+
 """Süreye göre ücret hesabı. Sorumlu: Sudenaz"""
+
 from __future__ import annotations
+import math
 
 ILK_UCRETSIZ_DK = 15
 SAATLIK_UCRET = 50.0
@@ -7,15 +10,19 @@ GUNLUK_TAVAN = 400.0
 
 
 def ucret_hesapla(sure_dk: int, abone: bool = False) -> float:
-    """Kalış süresine göre ücreti TL olarak döndürür.
+    """Kalış süresine göre ücreti TL olarak döndürür."""
 
-    Kurallar:
-    - Aboneler 0 TL öder (aylık ücret ayrıca alınıyor)
-    - İlk 15 dakika ücretsiz
-    - Sonrasında BAŞLAYAN her saat için SAATLIK_UCRET
-      (örn. 60 dk -> 50 TL, 61 dk -> 100 TL)
-    - Ücret GUNLUK_TAVAN'ı geçemez
+    if sure_dk < 0:
+        raise ValueError("Park süresi negatif olamaz.")
 
-    TODO (Sudenaz). Negatif süre gelirse ValueError fırlat.
-    """
-    raise NotImplementedError
+    if abone:
+        return 0.0
+
+    if sure_dk <= ILK_UCRETSIZ_DK:
+        return 0.0
+
+    saat = math.ceil(sure_dk / 60)
+    ucret = saat * SAATLIK_UCRET
+
+    return min(ucret, GUNLUK_TAVAN)
+

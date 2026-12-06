@@ -1,13 +1,10 @@
+
 """Ödeme yöntemleri. Sorumlu: Sudenaz
 
-DERS KONUSU: Duck typing
-Bu sınıflar ortak bir üst sınıftan TÜREMEZ. Hepsinin sadece aynı isimde
-ode(tutar) -> bool metodu vardır. Kasa da tipine bakmadan ode() çağırır.
-
-DERS KONUSU: Name mangling
-Kart numarası gibi hassas bilgiler self.__kart_no şeklinde saklanır.
-Dışarıdan kart.__kart_no ile erişilemez (Python adı _KrediKarti__kart_no yapar).
+Ders konuları: Duck typing, Name mangling,
+Encapsulation ve Properties.
 """
+
 from __future__ import annotations
 
 
@@ -17,9 +14,15 @@ class Nakit:
         self.para_ustu = 0.0
 
     def ode(self, tutar: float) -> bool:
-        """TODO (Sudenaz): verilen yetiyorsa para_ustu hesapla, True döndür.
-        Yetmiyorsa False."""
-        raise NotImplementedError
+        """Nakit ödeme ve para üstü hesabı."""
+
+        self.para_ustu = 0.0
+
+        if tutar < 0 or self.verilen < tutar:
+            return False
+
+        self.para_ustu = self.verilen - tutar
+        return True
 
 
 class KrediKarti:
@@ -29,12 +32,17 @@ class KrediKarti:
 
     @property
     def maskeli_no(self) -> str:
-        """Ekranda gösterilecek hali: **** **** **** 1234"""
+        """Kart numarasının sadece son dört hanesini gösterir."""
         return "**** **** **** " + self.__kart_no[-4:]
 
     def ode(self, tutar: float) -> bool:
-        """TODO (Sudenaz): limit yetiyorsa limitten düş, True. Yoksa False."""
-        raise NotImplementedError
+        """Kart limitini kontrol eder ve ödemeyi gerçekleştirir."""
+
+        if tutar < 0 or self.__limit < tutar:
+            return False
+
+        self.__limit -= tutar
+        return True
 
 
 class Abonelik:
@@ -43,5 +51,10 @@ class Abonelik:
         self.aktif = aktif
 
     def ode(self, tutar: float) -> bool:
-        """TODO (Sudenaz): abonelik aktifse True (aboneden ücret alınmaz)."""
-        raise NotImplementedError
+        """Aktif abonelerin ücretsiz geçişini sağlar."""
+
+        if tutar < 0:
+            return False
+
+        return self.aktif
+
