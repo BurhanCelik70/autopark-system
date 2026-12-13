@@ -1,30 +1,29 @@
-"""Gün sonu raporu. Sorumlu: Muhammet"""
-from __future__ import annotations
+"""Gün sonu raporunu metin olarak oluşturur."""
 
 
-def gunluk_rapor(
-    otopark_adi: str,
-    toplam_giris: int,
-    toplam_gelir: float,
-    yonteme_gore: dict[str, float],
-    saatlik: dict[int, int],
-    yogun: list[int],
-    kuyrukta_bekleyen_max: int,
-) -> str:
-    """Konsola basılacak raporu string olarak döndürür.
+def gunluk_rapor(otopark_adi, toplam_giris, toplam_gelir,
+                 yonteme_gore, saatlik, yogun, kuyrukta_bekleyen_max):
+    rapor = f"==== {otopark_adi} - Günlük Rapor ====\n"
+    rapor += f"Toplam giriş      : {toplam_giris}\n"
+    rapor += f"Toplam gelir      : {toplam_gelir:.2f} TL\n"
 
-    TODO (Muhammet): Okunaklı bir tablo hazırla. Örnek:
+    for yontem, tutar in yonteme_gore.items():
+        rapor += f"  {yontem}: {tutar:.2f} TL\n"
 
-    ===== ABC Otopark - Günlük Rapor =====
-    Toplam giriş      : 182
-    Toplam gelir      : 7.450,00 TL
-      Nakit           : 2.100,00 TL
-      KrediKarti      : 5.350,00 TL
-    En yoğun saatler  : 08:00, 18:00, 17:00
-    Maks. bekleyen    : 6 araç
+    saatler = []
+    for saat in yogun:
+        saatler.append(f"{saat:02d}:00")
 
-    Saatlik giriş:
-    08:00 ██████████████ 14
-    ...
-    """
-    raise NotImplementedError
+    if len(saatler) == 0:
+        rapor += "En yoğun saatler  : Yok\n"
+    else:
+        rapor += "En yoğun saatler  : " + ", ".join(saatler) + "\n"
+
+    rapor += f"Maks. bekleyen    : {kuyrukta_bekleyen_max} araç\n"
+    rapor += "\nSaatlik giriş (giriş talebi):\n"
+
+    for saat in range(24):
+        adet = saatlik.get(saat, 0)
+        grafik = " " * adet
+        rapor += f"{saat:02d}:00 {grafik} {adet}\n"
+    return rapor
