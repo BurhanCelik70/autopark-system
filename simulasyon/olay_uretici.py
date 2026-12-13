@@ -10,7 +10,8 @@ from __future__ import annotations
 import random
 from collections.abc import Generator
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
+import heapq
 
 GIRIS = "giris"
 CIKIS = "cikis"
@@ -42,16 +43,82 @@ def rastgele_plaka(rng: random.Random) -> str:
 def gunluk_olaylar(
     tarih: datetime, seed: int | None = None
 ) -> Generator[AracOlayi, None, None]:
-    """Bir gün boyunca olayları ZAMAN SIRASIYLA yield eder.
+    """Bir gün boyunca olayları ZAMAN SIRASIYLA yield eder."""
 
-    TODO (Ege):
-    1. rng = random.Random(seed) kullan, böylece aynı seed aynı günü üretir
-    2. Her saat için SAATLIK_YOGUNLUK'a göre araç sayısı belirle
-       (örn. rng.randint(0, 2 * ortalama))
-    3. Her araç için: rastgele dakikada GIRIS olayı, rastgele süre
-       (15 dk - 5 saat) sonra CIKIS olayı. Abone olup olmadığı ABONE_ORANI ile.
-    4. Olayları zamana göre sıralı yield et (ipucu: heapq)
-    5. Çıkışı gece yarısını geçen araçlar 23:59'da çıksın
-    6. Aynı gün aynı plaka iki kez üretilmesin (kullanılanları bir set'te tut)
-    """
-    raise NotImplementedError
+   
+    rng = random.Random(seed)
+
+    olaylar = []
+    kullanilan_plakalar = set()
+    sira = 0
+
+    gun_sonu = tarih.replace(
+        hour=23, minute=59, second=0, microsecond=0
+    )
+
+    for saat in range(24):
+
+        ortalama = SAATLIK_YOGUNLUK[saat]
+        arac_sayisi = rng.randint(0, 2 * ortalama)
+
+        for _ in range(arac_sayisi):
+
+            # Daha önce kullanılmamış plaka üret
+            plaka = rastgele_plaka(rng)
+
+            while plaka in kullanilan_plakalar:
+                plaka = rastgele_plaka(rng)
+
+            kullanilan_plakalar.add(plaka)
+
+            # Giriş zamanı
+            dakika = rng.randint(0, 59)
+
+            giris_zamani = tarih.replace(
+                hour=saat,
+                minute=dakika,
+                second=0,
+                microsecond=0
+            )
+
+            abone = rng.random() < ABONE_ORANI
+
+            giris = AracOlayi(
+                zaman=giris_zamani,
+                tip=GIRIS,
+                plaka=plaka,
+                abone=abone
+            )
+
+            heapq.heappush(
+                olaylar, (giris_zamani, sira, giris)
+            )
+            sira += 1
+
+            # 15 dakika - 5 saat arasında kalış
+            kalis_suresi = rng.randint(15, 300)
+
+            cikis_zamani = giris_zamani + timedelta(
+                minutes=kalis_suresi
+            )
+
+            if cikis_zamani > gun_sonu:
+                cikis_zamani = gun_sonu
+
+            cikis = AracOlayi(
+                zaman=cikis_zamani,
+                tip=CIKIS,
+                plaka=plaka,
+                abone=abone
+            )
+
+            heapq.heappush(
+                olaylar, (cikis_zamani, sira, cikis)
+            )
+            sira += 1
+
+    # Olayları zaman sırasıyla tek tek üret
+    while olaylar:
+        _, _, olay = heapq.heappop(olaylar)
+        yield olay
+
