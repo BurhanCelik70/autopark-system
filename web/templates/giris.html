@@ -1,0 +1,39 @@
+{# Araç girişi ve simülasyon. Sorumlu: Ege #}
+{% extends "base.html" %}
+{% block baslik %}Araç Girişi{% endblock %}
+{% block icerik %}
+<header class="sayfa-basi"><h1>Araç Girişi</h1></header>
+
+<div class="izgara-2">
+  <section class="kart">
+    <h2>Yeni araç</h2>
+    <form id="giris-formu" class="form">
+      <label>Plaka <input id="plaka" placeholder="34 ABC 123" autocomplete="off" required></label>
+      <label class="onay"><input type="checkbox" id="abone"> Abone araç</label>
+      <button class="btn ana">Bariyeri aç ve park et</button>
+    </form>
+    <div id="giris-sonuc" class="sonuc"></div>
+  </section>
+
+  <section class="kart bariyer-kart">
+    <h2>Giriş bariyeri</h2>
+    <div class="bariyer-sahne">
+      <div class="direk"></div>
+      <div id="kol" class="kol"></div>
+    </div>
+    <p id="bariyer-durum" class="soluk">Kapalı</p>
+  </section>
+</div>
+
+<section class="kart">
+  <h2>Gün simülasyonu</h2>
+  <p class="soluk">Bugünün 00:00'ından seçilen saate kadar rastgele araç trafiği üretir (generator). <b>Mevcut kayıtlar silinir.</b></p>
+  <form id="simule-formu" class="form satir">
+    <label>Seed <input id="seed" type="number" value="42"></label>
+    <label>Saate kadar <input id="sim-saat" type="number" min="0" max="23" placeholder="şu an"></label>
+    <button class="btn">▶ Simüle et</button>
+  </form>
+  <div id="simule-sonuc" class="sonuc"></div>
+</section>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/giris.js') }}"></script>{% endblock %}

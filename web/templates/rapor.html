@@ -1,0 +1,34 @@
+{# Raporlar. Sorumlu: Muhammet #}
+{% extends "base.html" %}
+{% block baslik %}Raporlar{% endblock %}
+{% block icerik %}
+<header class="sayfa-basi">
+  <h1>Günlük Rapor</h1>
+  <div class="satir">
+    <input type="date" id="gun">
+    <a id="indir" class="btn" href="#">⬇ Metin rapor indir</a>
+  </div>
+</header>
+
+<section class="istatistikler">
+  <div class="kart stat"><span>Toplam gelir</span><strong id="r-gelir">–</strong></div>
+  <div class="kart stat"><span>Giriş / çıkış</span><strong id="r-giris">–</strong></div>
+  <div class="kart stat"><span>Ortalama kalış</span><strong id="r-sure">–</strong></div>
+  <div class="kart stat"><span>En yoğun saatler</span><strong id="r-yogun">–</strong><small id="r-kuyruk"></small></div>
+</section>
+
+<div class="izgara-2">
+  <section class="kart">
+    <h2>Saatlik giriş yoğunluğu</h2>
+    <canvas id="saatlik-grafik" height="140"></canvas>
+  </section>
+  <section class="kart">
+    <h2>Ödeme yöntemine göre gelir</h2>
+    <canvas id="yontem-grafik" height="140"></canvas>
+  </section>
+</div>
+{% endblock %}
+{% block js %}
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/rapor.js') }}"></script>
+{% endblock %}

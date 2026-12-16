@@ -1,0 +1,39 @@
+{# Canlı panel. Sorumlu: Burhan #}
+{% extends "base.html" %}
+{% block baslik %}Canlı Panel{% endblock %}
+{% block icerik %}
+<header class="sayfa-basi">
+  <div>
+    <h1 id="otopark-adi">Canlı Panel</h1>
+    <p class="soluk">Sensör verisi her 3 saniyede güncellenir · <span id="saat"></span></p>
+  </div>
+</header>
+
+<section class="istatistikler">
+  <div class="kart stat"><span>Doluluk</span><strong id="s-doluluk">–</strong><div class="cubuk"><i id="s-cubuk"></i></div></div>
+  <div class="kart stat"><span>Boş yer</span><strong id="s-bos">–</strong><small id="s-kapasite"></small></div>
+  <div class="kart stat"><span>Sırada bekleyen</span><strong id="s-sira">–</strong></div>
+  <div class="kart stat"><span>Bugünkü gelir</span><strong id="s-gelir">–</strong><small id="s-cikis"></small></div>
+</section>
+
+<div class="izgara-2">
+  <section class="kart">
+    <div class="kart-basi">
+      <h2>Otopark haritası</h2>
+      <div class="lejant"><i class="yer bos"></i> Boş <i class="yer dolu"></i> Dolu <i class="yer dolu abone"></i> Abone</div>
+    </div>
+    <div id="katlar"></div>
+  </section>
+  <div class="sutun">
+    <section class="kart">
+      <h2>Bekleme sırası</h2>
+      <ol id="kuyruk" class="liste"></ol>
+    </section>
+    <section class="kart">
+      <h2>Son çıkışlar</h2>
+      <ul id="son-islemler" class="liste"></ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/panel.js') }}"></script>{% endblock %}

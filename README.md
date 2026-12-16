@@ -20,6 +20,28 @@ python main.py --seed 7 --kat 2 --yer 5   # farklı gün / küçük otopark
 python -m pytest            # tüm testler
 ```
 
+## 🌐 Web sitesi (yönetim paneli)
+
+Otopark sahibinin kullanacağı Flask tabanlı yönetim paneli. Python çekirdeğindeki sınıfların hepsini kullanır, kayıtları SQLite'ta (`otopark.db`) saklar.
+
+```bash
+python app.py               # http://127.0.0.1:5000
+```
+
+Varsayılan giriş: **admin / otopark123**. Yayında `ADMIN_USER`, `ADMIN_PASS` ve `SECRET_KEY` ortam değişkenleriyle değiştirin.
+
+| Sayfa | Sorumlu | Ne yapar? |
+|---|---|---|
+| Canlı Panel | Burhan | Kat kat park haritası, doluluk, bekleme sırası, günlük gelir (3 sn'de bir yenilenir) |
+| Araç Girişi | Ege | Plaka ile giriş, bariyer animasyonu, otopark doluysa sıraya alma, gün simülasyonu |
+| Çıkış & Ödeme | Sudenaz | Süre ve ücret hesabı, nakit (para üstü) / kart / abonelik ile ödeme |
+| Ayarlar | Sudenaz | Saatlik ücret, ücretsiz süre, günlük tavan, kat ve yer sayısı |
+| Raporlar | Muhammet | Saatlik yoğunluk ve ödeme yöntemi grafikleri, metin raporu indirme |
+
+**Mimari:** `web/servis.py` site ile Python çekirdeği arasındaki köprüdür. Yeni iş mantığı yazılmadı; her işlem ekibin sınıflarından geçer (`Otopark` iterator'ı ile yer bulma, `Kasa.tahsil_et` ile duck typing, `BeklemeKuyrugu` ile sıra...). Aynı anda gelen isteklerde aynı yer iki araca verilmesin diye işlemler kilitle (`threading.RLock`) sıraya konur.
+
+**Yayına alma (Render):** Repoyu Render'a bağlayın, `render.yaml` ayarları otomatik okur. Not: Render'ın ücretsiz planında disk kalıcı değildir; site yeniden başlarsa kayıtlar sıfırlanır. Kalıcı kayıt için PythonAnywhere kullanılabilir.
+
 ## Proje yapısı ve görev dağılımı
 
 | Klasör | Sorumlu | İçerik | Ders konusu |

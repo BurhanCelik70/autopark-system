@@ -1,0 +1,39 @@
+{# Çıkış ve ödeme. Sorumlu: Sudenaz #}
+{% extends "base.html" %}
+{% block baslik %}Çıkış & Ödeme{% endblock %}
+{% block icerik %}
+<header class="sayfa-basi"><h1>Çıkış &amp; Ödeme</h1></header>
+
+<div class="izgara-2">
+  <section class="kart">
+    <h2>1. Aracı bul</h2>
+    <form id="bul-formu" class="form">
+      <label>Plaka <input id="plaka" placeholder="34 ABC 123" autocomplete="off" required></label>
+      <button class="btn ana">Ücreti hesapla</button>
+    </form>
+    <div id="fis" class="fis gizli">
+      <div><span>Plaka</span><b id="f-plaka"></b></div>
+      <div><span>Park yeri</span><b id="f-yer"></b></div>
+      <div><span>Giriş</span><b id="f-giris"></b></div>
+      <div><span>Süre</span><b id="f-sure"></b></div>
+      <div class="toplam"><span>Ücret</span><b id="f-ucret"></b></div>
+    </div>
+  </section>
+
+  <section class="kart" id="odeme-kart">
+    <h2>2. Ödeme al</h2>
+    <form id="odeme-formu" class="form" aria-disabled="true">
+      <div class="secenekler">
+        <label><input type="radio" name="yontem" value="nakit" checked> 💵 Nakit</label>
+        <label><input type="radio" name="yontem" value="kart"> 💳 Kredi kartı</label>
+        <label><input type="radio" name="yontem" value="abonelik"> 🎫 Abonelik</label>
+      </div>
+      <label data-yontem="nakit">Verilen tutar (TL) <input id="verilen" type="number" min="0" step="0.01"></label>
+      <label data-yontem="kart" class="gizli">Kart numarası <input id="kart-no" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="off"></label>
+      <button class="btn ana" disabled id="ode-btn">Ödemeyi al ve bariyeri aç</button>
+    </form>
+    <div id="odeme-sonuc" class="sonuc"></div>
+  </section>
+</div>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/cikis.js') }}"></script>{% endblock %}

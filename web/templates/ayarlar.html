@@ -1,0 +1,25 @@
+{# Tarife ve otopark ayarları. Sorumlu: Sudenaz #}
+{% extends "base.html" %}
+{% block baslik %}Ayarlar{% endblock %}
+{% block icerik %}
+<header class="sayfa-basi"><h1>Ayarlar</h1></header>
+
+<form id="ayar-formu" class="izgara-2">
+  <section class="kart form">
+    <h2>Tarife</h2>
+    <label>Saatlik ücret (TL) <input name="saatlik_ucret" type="number" min="0" step="0.5"></label>
+    <label>Ücretsiz ilk süre (dk) <input name="ilk_ucretsiz_dk" type="number" min="0"></label>
+    <label>Günlük tavan ücret (TL) <input name="gunluk_tavan" type="number" min="0" step="0.5"></label>
+    <p class="soluk">Aboneler ücret ödemez. Başlayan her saat tam saat sayılır.</p>
+  </section>
+  <section class="kart form">
+    <h2>Otopark</h2>
+    <label>Otopark adı <input name="ad" maxlength="60"></label>
+    <label>Kat sayısı <input name="kat_sayisi" type="number" min="1" max="10"></label>
+    <label>Kat başına park yeri <input name="kat_basi_yer" type="number" min="1" max="60"></label>
+    <p class="soluk">Kat ve yer sayısı sadece otopark boşken değiştirilebilir.</p>
+  </section>
+  <div><button class="btn ana">Kaydet</button></div>
+</form>
+{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/ayarlar.js') }}"></script>{% endblock %}

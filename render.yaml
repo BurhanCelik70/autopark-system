@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: otonom-otopark
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Tek worker: otopark durumu bellekte tutulduğu için hepsi aynı süreçte olmalı
+    startCommand: gunicorn -w 1 --threads 4 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: TZ
+        value: Europe/Istanbul
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASS
+        sync: false

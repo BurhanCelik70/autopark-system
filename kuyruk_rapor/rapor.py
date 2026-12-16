@@ -24,6 +24,6 @@ def gunluk_rapor(otopark_adi, toplam_giris, toplam_gelir,
 
     for saat in range(24):
         adet = saatlik.get(saat, 0)
-        grafik = " " * adet
+        grafik = "█" * adet
         rapor += f"{saat:02d}:00 {grafik} {adet}\n"
     return rapor

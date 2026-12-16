@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş · Otonom Otopark</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="giris-sayfasi">
+  <form method="post" class="kart giris-kutusu">
+    <div class="logo buyuk"><span class="logo-p">P</span> Otonom Otopark</div>
+    <p class="soluk">Yönetici paneline giriş</p>
+    {% if hata %}<div class="hata-kutusu">{{ hata }}</div>{% endif %}
+    <label>Kullanıcı adı <input name="kullanici" autofocus required></label>
+    <label>Şifre <input name="sifre" type="password" required></label>
+    <button class="btn ana">Giriş yap</button>
+  </form>
+</body>
+</html>

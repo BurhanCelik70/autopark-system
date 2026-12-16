@@ -91,6 +91,20 @@ class Otopark:
         self._plaka_yer[plaka] = yer
         return yer
 
+    def arac_yerlestir(self, plaka: str, yer_kod: str) -> ParkYeri:
+        # Web sitesi kapanıp açıldığında veritabanındaki araçları
+        # eski yerlerine geri koymak için ekledim. arac_park_et ilk boş
+        # yeri seçiyor, burada ise belirli bir yere koymam gerekiyordu.
+        if plaka in self._plaka_yer:
+            raise ValueError(f"{plaka} zaten otoparkta")
+        for kat in self.katlar:
+            for yer in kat:
+                if yer.kod == yer_kod:
+                    yer.park_et(plaka)
+                    self._plaka_yer[plaka] = yer
+                    return yer
+        raise KeyError(f"{yer_kod} diye bir park yeri yok")
+
     def arac_cikar(self, plaka: str) -> ParkYeri:
         # pop ile hem sözlükten siliyorum hem yeri alıyorum
         yer = self._plaka_yer.pop(plaka, None)

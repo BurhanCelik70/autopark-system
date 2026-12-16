@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}Otopark{% endblock %} · Otonom Otopark</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="yan-menu">
+    <div class="logo"><span class="logo-p">P</span> Otonom Otopark</div>
+    <nav>
+      <a href="{{ url_for('panel.sayfa') }}" class="{{ 'aktif' if aktif == 'panel' }}">▦ Canlı Panel</a>
+      <a href="{{ url_for('giris.sayfa') }}" class="{{ 'aktif' if aktif == 'giris' }}">⇥ Araç Girişi</a>
+      <a href="{{ url_for('cikis.sayfa') }}" class="{{ 'aktif' if aktif == 'cikis' }}">⇤ Çıkış &amp; Ödeme</a>
+      <a href="{{ url_for('rapor.sayfa') }}" class="{{ 'aktif' if aktif == 'rapor' }}">▤ Raporlar</a>
+      <a href="{{ url_for('cikis.ayarlar_sayfasi') }}" class="{{ 'aktif' if aktif == 'ayarlar' }}">⚙ Ayarlar</a>
+    </nav>
+    <div class="kullanici">
+      {{ session.yonetici }} · <a href="{{ url_for('auth.cikis_yap') }}">Çıkış yap</a>
+    </div>
+  </aside>
+  <main>
+    {% block icerik %}{% endblock %}
+  </main>
+  <div id="bildirim" class="bildirim"></div>
+  <script src="{{ url_for('static', filename='js/ortak.js') }}"></script>
+  {% block js %}{% endblock %}
+</body>
+</html>
