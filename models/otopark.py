@@ -13,12 +13,9 @@ from .park_yeri import ParkYeri
 
 class BosYerIterator:
     """Otoparktaki boş yerleri kat kat, sırayla gezen iterator.
-
-    Bunu generator ile 2 satırda da yazabilirdim ama derste gördüğümüz
-    iterator protokolünü (__iter__ + __next__ + StopIteration) açıkça
+    Bunu derste gördüğümüz iterator protokolünü (__iter__ + __next__ + StopIteration)
     göstermek için ayrı bir sınıf olarak yazdım.
     """
-
     def __init__(self, katlar: list[Kat]) -> None:
         self._katlar = katlar
         # Iterator kaldığı yeri hatırlamak zorunda, bu yüzden iki sayaç
