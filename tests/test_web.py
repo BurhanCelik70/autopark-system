@@ -99,3 +99,21 @@ def test_simulasyon_ve_rapor(istemci):
     assert r["toplam_giris"] <= s["giris"]
     assert "Günlük Rapor" in r["metin"]
     assert istemci.get("/api/rapor/indir").status_code == 200
+
+
+def test_musteri_sayfasi_girissiz_acilir_ve_plaka_gostermez(uygulama, istemci):
+    istemci.post("/api/giris", json={"plaka": "34 ABC 123"})
+    c = uygulama.test_client()  # giriş yapmamış sürücü
+    assert c.get("/musait").status_code == 200
+    r = c.get("/api/musait")
+    assert r.status_code == 200
+    d = r.get_json()
+    assert d["bos"] == 1 and d["durum"] == "musait" and d["katlar"][0]["bos"] == 1
+    assert b"34 ABC 123" not in r.data
+
+
+def test_musteri_sayfasi_dolu_durumu(istemci):
+    for p in ("34 A 11", "34 B 22", "34 C 33"):
+        istemci.post("/api/giris", json={"plaka": p})
+    d = istemci.get("/api/musait").get_json()
+    assert d["durum"] == "dolu" and d["bekleyen"] == 1

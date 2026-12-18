@@ -112,6 +112,9 @@ input:focus { outline: 2px solid var(--ana); outline-offset: -1px; }
 .giris-sayfasi { align-items: center; justify-content: center; }
 .giris-kutusu { width: 360px; display: flex; flex-direction: column; gap: 14px; }
 
+.dis-link { margin-top: 10px; border-top: 1px solid #2a3a57; border-radius: 0 !important; padding-top: 14px !important; }
+.musait-link { text-align: center; font-size: .9rem; color: var(--ana); }
+
 @media (max-width: 960px) {
   body { flex-direction: column; }
   .yan-menu { width: auto; height: auto; position: static; padding: 14px; }

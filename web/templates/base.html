@@ -15,6 +15,7 @@
       <a href="{{ url_for('cikis.sayfa') }}" class="{{ 'aktif' if aktif == 'cikis' }}">⇤ Çıkış &amp; Ödeme</a>
       <a href="{{ url_for('rapor.sayfa') }}" class="{{ 'aktif' if aktif == 'rapor' }}">▤ Raporlar</a>
       <a href="{{ url_for('cikis.ayarlar_sayfasi') }}" class="{{ 'aktif' if aktif == 'ayarlar' }}">⚙ Ayarlar</a>
+      <a href="{{ url_for('musteri.sayfa') }}" target="_blank" class="dis-link">↗ Müşteri sayfası</a>
     </nav>
     <div class="kullanici">
       {{ session.yonetici }} · <a href="{{ url_for('auth.cikis_yap') }}">Çıkış yap</a>

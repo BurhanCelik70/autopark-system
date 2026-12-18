@@ -1,0 +1,40 @@
+/* Müşteri sayfası (telefon öncelikli). Sorumlu: Burhan */
+body.musteri { display: block; }
+.kapsayici { max-width: 520px; margin: 0 auto; padding: 24px 16px 40px; }
+.m-bas { text-align: center; margin-bottom: 18px; }
+.m-bas .logo { justify-content: center; }
+
+.durum-kart { text-align: center; border-top: 6px solid var(--soluk); transition: border-color .4s; }
+.durum-kart.musait { border-color: var(--bos); }
+.durum-kart.az { border-color: var(--abone); }
+.durum-kart.dolu { border-color: var(--dolu); }
+.durum-etiket { display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 700;
+  font-size: .9rem; background: var(--cizgi); color: var(--soluk); }
+.musait .durum-etiket { background: #e6f5ec; color: #1d6b42; }
+.az .durum-etiket { background: #fbf1dc; color: #8a5f0c; }
+.dolu .durum-etiket { background: #fdeaea; color: #a42f2f; }
+
+.buyuk-sayi { margin: 14px 0 6px; }
+.buyuk-sayi strong { display: block; font-size: 4.5rem; line-height: 1; }
+.buyuk-sayi span { color: var(--soluk); }
+.musait .buyuk-sayi strong { color: var(--bos); }
+.az .buyuk-sayi strong { color: var(--abone); }
+.dolu .buyuk-sayi strong { color: var(--dolu); }
+.cubuk.kalin { height: 10px; border-radius: 5px; }
+.musait .cubuk i { background: var(--bos); }
+.az .cubuk i { background: var(--abone); }
+.dolu .cubuk i { background: var(--dolu); }
+.sira-bilgi { background: #fdeaea; color: #a42f2f; padding: 10px; border-radius: 8px; margin: 12px 0 0; }
+
+.m-katlar { display: flex; flex-direction: column; gap: 12px; }
+.m-kat { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 12px; }
+.m-kat .cubuk { margin: 0; }
+.m-kat b { font-size: .95rem; }
+.m-kat small { color: var(--soluk); white-space: nowrap; }
+.m-kat.yok small { color: var(--dolu); }
+
+.tarife { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.tarife div { background: var(--zemin); border-radius: 10px; padding: 12px 6px; }
+.tarife span, .tarife small { display: block; color: var(--soluk); font-size: .78rem; }
+.tarife b { display: block; font-size: 1.15rem; margin: 2px 0; }
+.m-alt { text-align: center; font-size: .82rem; }

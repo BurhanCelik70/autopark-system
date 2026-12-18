@@ -1,0 +1,47 @@
+{# Herkese açık müşteri sayfası. Sorumlu: Burhan #}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boş yer var mı? · Otonom Otopark</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/musait.css') }}">
+</head>
+<body class="musteri">
+  <div class="kapsayici">
+    <header class="m-bas">
+      <div class="logo buyuk"><span class="logo-p">P</span> <span id="ad">Otonom Otopark</span></div>
+      <p class="soluk">Anlık boş yer durumu</p>
+    </header>
+
+    <section id="durum-kart" class="kart durum-kart yukleniyor">
+      <div id="durum-etiket" class="durum-etiket">Yükleniyor…</div>
+      <div class="buyuk-sayi"><strong id="bos">–</strong><span>boş yer</span></div>
+      <div class="cubuk kalin"><i id="cubuk"></i></div>
+      <p class="soluk" id="kapasite"></p>
+      <p id="sira-bilgi" class="sira-bilgi gizli"></p>
+    </section>
+
+    <section class="kart">
+      <h2>Katlara göre</h2>
+      <div id="katlar" class="m-katlar"></div>
+    </section>
+
+    <section class="kart">
+      <h2>Tarife</h2>
+      <div class="tarife">
+        <div><span>İlk</span><b id="t-ucretsiz">–</b><small>ücretsiz</small></div>
+        <div><span>Saatlik</span><b id="t-saatlik">–</b><small>başlayan her saat</small></div>
+        <div><span>Günlük en fazla</span><b id="t-tavan">–</b><small>tavan ücret</small></div>
+      </div>
+    </section>
+
+    <footer class="m-alt soluk">
+      Son güncelleme: <span id="guncelleme">–</span> · otomatik yenilenir
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/ortak.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/musait.js') }}"></script>
+</body>
+</html>

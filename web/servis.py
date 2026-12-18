@@ -213,6 +213,34 @@ class OtoparkServisi:
                 ],
             }
 
+    # ------------------------------------------------------------------ müşteri
+    def musaitlik(self) -> dict:
+        """Herkese açık sayfa için: plaka gibi kişisel bilgi İÇERMEZ."""
+        with self.kilit:
+            katlar = []
+            for kat in self.otopark.katlar:
+                # Kat'ın bos_yerler() generator'ını sayarak boş yer sayısını buluyoruz
+                bos = sum(1 for _ in kat.bos_yerler())
+                katlar.append({"no": kat.no, "bos": bos, "kapasite": len(kat)})
+            bos_toplam = self.otopark.bos_yer_sayisi
+            oran = bos_toplam / self.otopark.kapasite
+            durum = "dolu" if bos_toplam == 0 else "az" if oran <= 0.15 else "musait"
+            return {
+                "ad": self.otopark.ad,
+                "durum": durum,
+                "bos": bos_toplam,
+                "kapasite": self.otopark.kapasite,
+                "doluluk": round((1 - oran) * 100),
+                "katlar": katlar,
+                "bekleyen": len(self.kuyruk),
+                "tarife": {
+                    "saatlik": tarife.SAATLIK_UCRET,
+                    "ucretsiz_dk": tarife.ILK_UCRETSIZ_DK,
+                    "tavan": tarife.GUNLUK_TAVAN,
+                },
+                "guncelleme": datetime.now().strftime("%H:%M:%S"),
+            }
+
     # ------------------------------------------------------------------ rapor
     def rapor(self, gun: date | None = None) -> dict:
         gun = gun or date.today()

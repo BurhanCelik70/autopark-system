@@ -26,8 +26,8 @@ def create_app(ayar: dict | None = None) -> Flask:
     # Bütün sayfalar aynı servis nesnesini (aynı otoparkı) kullanır
     app.extensions["servis"] = OtoparkServisi(app.config["DB_YOLU"])
 
-    from .routes import auth, cikis, giris, panel, rapor
-    for modul in (auth, panel, giris, cikis, rapor):
+    from .routes import auth, cikis, giris, musteri, panel, rapor
+    for modul in (auth, panel, giris, cikis, rapor, musteri):
         app.register_blueprint(modul.bp)
 
     @app.errorhandler(IslemHatasi)
