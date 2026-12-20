@@ -2,6 +2,33 @@
 {% extends "base.html" %}
 {% block baslik %}Çıkış & Ödeme{% endblock %}
 {% block icerik %}
+<style>
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    #odeme-fisi,
+    #odeme-fisi * {
+      visibility: visible !important;
+      color: black !important;
+      background: white !important;
+    }
+
+    #odeme-fisi {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    #fis-yazdir {
+      display: none !important;
+    }
+  }
+</style>
 <header class="sayfa-basi"><h1>Çıkış &amp; Ödeme</h1></header>
 
 <div class="izgara-2">
@@ -33,6 +60,35 @@
       <button class="btn ana" disabled id="ode-btn">Ödemeyi al ve bariyeri aç</button>
     </form>
     <div id="odeme-sonuc" class="sonuc"></div>
+    <!-- Yazdırılabilir ödeme fişi -->
+<div id="odeme-fisi" class="fis gizli">
+  <h2 style="text-align: center;">Yeditepe Otopark</h2>
+  <p style="text-align: center;">Ödeme Fişi</p>
+
+  <hr>
+
+  <div><span>Plaka</span><b id="makbuz-plaka"></b></div>
+  <div><span>Park yeri</span><b id="makbuz-yer"></b></div>
+  <div><span>Giriş</span><b id="makbuz-giris"></b></div>
+  <div><span>Süre</span><b id="makbuz-sure"></b></div>
+  <div><span>Ödeme yöntemi</span><b id="makbuz-yontem"></b></div>
+  <div><span>Para üstü</span><b id="makbuz-para-ustu"></b></div>
+
+  <div class="toplam">
+    <span>Toplam ücret</span>
+    <b id="makbuz-ucret"></b>
+  </div>
+
+  <hr>
+
+  <p style="text-align: center;">Ödeme başarılı ✓</p>
+  <p style="text-align: center;">Bizi tercih ettiğiniz için teşekkürler.</p>
+
+  <button type="button" id="fis-yazdir" class="btn ana"
+          style="width: 100%; margin-top: 12px;">
+    🖨️ Fişi Yazdır
+  </button>
+</div>
   </section>
 </div>
 {% endblock %}

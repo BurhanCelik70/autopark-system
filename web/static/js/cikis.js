@@ -20,6 +20,7 @@ document.getElementById("kart-no").addEventListener("input", (e) => {
 document.getElementById("bul-formu").addEventListener("submit", async (e) => {
   e.preventDefault();
   document.getElementById("odeme-sonuc").replaceChildren();
+  document.getElementById("odeme-fisi").classList.add("gizli");
   try {
     secili = await api("/api/cikis/onizle", { method: "POST", body: { plaka: document.getElementById("plaka").value } });
     document.getElementById("f-plaka").textContent = secili.plaka + (secili.abone ? " (abone)" : "");
@@ -58,6 +59,18 @@ odemeFormu.addEventListener("submit", async (e) => {
     if (s.kart) mesaj += ` Kart: ${s.kart}.`;
     if (s.siradan_giren) mesaj += ` Sıradaki ${s.siradan_giren.plaka} → ${s.siradan_giren.yer} yerine alındı.`;
     sonucYaz("odeme-sonuc", mesaj);
+    // Başarılı ödeme sonrası fiş oluştur
+document.getElementById("makbuz-plaka").textContent = s.plaka;
+document.getElementById("makbuz-yer").textContent = secili.yer;
+document.getElementById("makbuz-giris").textContent = secili.giris;
+document.getElementById("makbuz-sure").textContent =
+  sureYaz(s.sure_dk ?? secili.sure_dk);
+document.getElementById("makbuz-yontem").textContent = s.yontem;
+document.getElementById("makbuz-ucret").textContent = tl(s.ucret);
+document.getElementById("makbuz-para-ustu").textContent =
+  s.para_ustu !== undefined ? tl(s.para_ustu) : "-";
+
+document.getElementById("odeme-fisi").classList.remove("gizli");
     secili = null;
     odeBtn.disabled = true;
     document.getElementById("fis").classList.add("gizli");
@@ -65,4 +78,8 @@ odemeFormu.addEventListener("submit", async (e) => {
   } catch (err) {
     sonucYaz("odeme-sonuc", err.message, true);
   }
+});
+// Ödeme fişini yazdır
+document.getElementById("fis-yazdir").addEventListener("click", () => {
+  window.print();
 });
